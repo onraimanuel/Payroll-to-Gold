@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Payroll to Gold | Growth System</title>
+    <style>
+      :root {
+        --navy: #102b43;
+        --teal: #176b87;
+        --gold: #d7ad54;
+        --bg: #f3f6fa;
+        --ink: #172b4d;
+        --muted: #66768b;
+        --line: #e2e8f0;
+        --green: #167a54;
+        --red: #b9382b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          14px/1.45 system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      header {
+        background: linear-gradient(115deg, #10283f, #17516b);
+        color: #fff;
+        padding: 22px max(22px, calc((100% - 1360px) / 2));
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .mandiri-white-logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 145px;
+        color: #fff;
+        flex: none;
+      }
+      .mandiri-white-mark {
+        width: 42px;
+        height: 34px;
+        flex: none;
+      }
+      .mandiri-white-logo span {
+        color: #fff;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -1.1px;
+        line-height: 1;
+      }
+      .brand-divider {
+        height: 40px;
+        width: 1px;
+        background: #ffffff40;
+      }
+      .logo {
+        background: var(--gold);
+        color: #172b4d;
+        border-radius: 12px;
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        font-size: 22px;
+        font-weight: 900;
+      }
+      h1 {
+        margin: 0;
+        font-size: 22px;
+      }
+      header p {
+        margin: 3px 0;
+        color: #d5e5ee;
+        font-size: 12px;
+      }
+      .headbtns {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      button {
+        border: 0;
+        border-radius: 9px;
+        padding: 10px 13px;
+        font-weight: 700;
+        cursor: pointer;
+        font-size: 12px;
+      }
+      .gold {
+        background: var(--gold);
+        color: #172b4d;
+      }
+      .white {
+        background: #fff;
+        color: #153a53;
+      }
+      .ghost {
+        background: transparent;
+        border: 1px solid #bacbd6;
+        color: inherit;
+      }
+      .danger {
+        background: #fff0ee;
+        color: var(--red);
+      }
+      .sm {
+        padding: 6px 9px;
+      }
+      main {
+        max-width: 1360px;
+        margin: auto;
+        padding: 22px;
+      }
+      .tabs {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+        margin-bottom: 17px;
+      }
+      .tab {
+        background: #e6ebf1;
+        color: #53647a;
+      }
+      .tab.active {
+        background: var(--navy);
+        color: white;
+      }
+      .page {
+        display: none;
+      }
+      .page.active {
+        display: block;
+      }
+      .grid {
+        display: grid;
+        gap: 14px;
+      }
+      .kpis {
+        grid-template-columns: repeat(6, minmax(130px, 1fr));
+        margin-bottom: 16px;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px;
+        box-shadow: 0 3px 12px #19334a08;
+      }
+      .label {
+        font-size: 11px;
+        color: var(--muted);
+        font-weight: 700;
+      }
+      .num {
+        font-size: 26px;
+        font-weight: 850;
+        margin: 7px 0 2px;
+      }
+      .sub {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .cols {
+        grid-template-columns: 1fr 1.5fr;
+        margin-bottom: 16px;
+      }
+      .titlebar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 13px;
+      }
+      .titlebar h2 {
+        font-size: 15px;
+        margin: 0;
+      }
+      .bars {
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+      }
+      .barlabel {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        margin-bottom: 5px;
+      }
+      .track {
+        height: 9px;
+        background: #edf1f5;
+        border-radius: 50px;
+        overflow: hidden;
+      }
+      .fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--teal), var(--gold));
+        border-radius: 50px;
+      }
+      .toolbar {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      .toolbar input,
+      .toolbar select {
+        flex: 1;
+        min-width: 170px;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        border: 1px solid #d6dee8;
+        border-radius: 9px;
+        padding: 10px;
+        background: #fff;
+        color: var(--ink);
+        font: inherit;
+      }
+      .tablewrap {
+        overflow: auto;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 900px;
+        background: #fff;
+      }
+      th,
+      td {
+        padding: 11px 12px;
+        text-align: left;
+        border-bottom: 1px solid #edf1f5;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      th {
+        background: #f8fafc;
+        color: #69788d;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+      }
+      tbody tr:last-child td {
+        border: 0;
+      }
+      tbody tr:hover {
+        background: #fbfdff;
+      }
+      .badge {
+        display: inline-block;
+        padding: 5px 8px;
+        border-radius: 20px;
+        background: #eef2f6;
+        color: #526176;
+        font-size: 10px;
+        font-weight: 750;
+      }
+      .bgreen {
+        background: #e5f5ed;
+        color: #16754f;
+      }
+      .bgold {
+        background: #fff3d7;
+        color: #8c6519;
+      }
+      .bred {
+        background: #fff0ee;
+        color: #b53a2c;
+      }
+      .bblue {
+        background: #e8f2fb;
+        color: #1b6795;
+      }
+      .act {
+        display: flex;
+        gap: 5px;
+      }
+      .formgrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .field label {
+        display: block;
+        font-size: 11px;
+        font-weight: 750;
+        margin-bottom: 5px;
+      }
+      .full {
+        grid-column: 1/-1;
+      }
+      .modalbg {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: #10243c99;
+        z-index: 20;
+        align-items: center;
+        justify-content: center;
+        padding: 15px;
+      }
+      .modalbg.show {
+        display: flex;
+      }
+      .modal {
+        background: #fff;
+        width: min(760px, 100%);
+        max-height: 94vh;
+        overflow: auto;
+        border-radius: 16px;
+        padding: 22px;
+      }
+      .modalhead,
+      .modalfoot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+      .modalhead h2 {
+        font-size: 18px;
+        margin: 0 0 16px;
+      }
+      .modalfoot {
+        justify-content: flex-end;
+        margin-top: 18px;
+      }
+      .note {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 10px;
+      }
+      .targetbox {
+        display: flex;
+        gap: 12px;
+        align-items: end;
+        flex-wrap: wrap;
+      }
+      .targetbox .field {
+        max-width: 200px;
+      }
+      .targetresult {
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--green);
+      }
+      .empty {
+        text-align: center;
+        padding: 24px;
+        color: var(--muted);
+      }
+      footer {
+        max-width: 1360px;
+        margin: auto;
+        padding: 0 22px 25px;
+        color: #78869a;
+        font-size: 11px;
+      }
+      @media (max-width: 1100px) {
+        .kpis {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .cols {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 650px) {
+        main {
+          padding: 13px;
+        }
+        .kpis {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .formgrid {
+          grid-template-columns: 1fr;
+        }
+        .full {
+          grid-column: auto;
+        }
+        header {
+          padding: 18px;
+        }
+        .brand {
+          gap: 10px;
+        }
+        h1 {
+          font-size: 19px;
+        }
+        .mandiri-white-logo {
+          min-width: 120px;
+          gap: 6px;
+        }
+        .mandiri-white-mark {
+          width: 33px;
+          height: 27px;
+        }
+        .mandiri-white-logo span {
+          font-size: 23px;
+        }
+        .brand-divider {
+          height: 34px;
+        }
+        .num {
+          font-size: 23px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <div class="mandiri-white-logo" role="img" aria-label="Bank Mandiri">
+          <svg class="mandiri-white-mark" viewBox="0 0 64 48" aria-hidden="true">
+            <path d="M3 9 18 2 31 9 18 16Z" fill="currentColor" />
+            <path d="M18 16 31 9 44 16 31 23Z" fill="currentColor" />
+            <path d="M31 23 44 16 57 23 44 30Z" fill="currentColor" />
+            <path d="M3 9v17l15 8V16Z" fill="currentColor" />
+            <path d="M18 16v18l13 8V23Z" fill="currentColor" />
+            <path d="M31 23v19l13-8V30Z" fill="currentColor" />
+          </svg>
+          <span>mandiri</span>
+        </div>
+        <div class="brand-divider"></div>
+        <div>
+          <h1>Payroll to Gold</h1>
+          <p>Branch Acquisition, Conversion &amp; Activation Growth System</p>
+        </div>
+      </div>
+      <div class="headbtns"><button class="white" id="csv">Export CSV</button><button class="ghost" id="logout">Logout</button><button class="gold" id="add">＋ Add Prospect</button></div>
+    </header>
+    <main>
+      <nav class="tabs">
+        <button class="tab active" data-page="overview">Overview</button><button class="tab" data-page="pipeline">Customer Pipeline</button><button class="tab" data-page="companies">Company Ranking</button
+        ><button class="tab" data-page="followups">Follow-up Center</button><button class="tab" data-page="targets">Target Simulator</button>
+      </nav>
+      <section id="overview" class="page active">
+        <div class="grid kpis">
+          <div class="card">
+            <div class="label">Payroll Prospects</div>
+            <div class="num" id="k0">0</div>
+            <div class="sub">Total prospek</div>
+          </div>
+          <div class="card">
+            <div class="label">Edukasi</div>
+            <div class="num" id="k1">0</div>
+            <div class="sub" id="s1">0% dari prospek</div>
+          </div>
+          <div class="card">
+            <div class="label">Gold Account</div>
+            <div class="num" id="k2">0</div>
+            <div class="sub" id="s2">0% dari prospek</div>
+          </div>
+          <div class="card">
+            <div class="label">First Transaction</div>
+            <div class="num" id="k3">0</div>
+            <div class="sub" id="s3">0% dari account</div>
+          </div>
+          <div class="card">
+            <div class="label">Repeat Transaction</div>
+            <div class="num" id="k4">0</div>
+            <div class="sub" id="s4">0% dari transaksi pertama</div>
+          </div>
+          <div class="card">
+            <div class="label">Follow-up Due</div>
+            <div class="num" id="k5">0</div>
+            <div class="sub">Hari ini / terlambat</div>
+          </div>
+        </div>
+        <div class="grid cols">
+          <div class="card">
+            <div class="titlebar">
+              <h2>Conversion Funnel</h2>
+              <span class="sub">By customer stage</span>
+            </div>
+            <div class="bars" id="funnel"></div>
+          </div>
+          <div class="card">
+            <div class="titlebar">
+              <h2>Priority Insights</h2>
+              <span class="badge bblue">Auto summary</span>
+            </div>
+            <div id="insights"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="titlebar">
+            <h2>Follow-up Due</h2>
+            <button class="ghost sm" onclick="showPage('followups')">Lihat semua</button>
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Prospect ID</th>
+                  <th>Company</th>
+                  <th>Status</th>
+                  <th>Follow-up date</th>
+                  <th>Officer</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="dueTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section id="pipeline" class="page">
+        <div class="card">
+          <div class="titlebar">
+            <h2>Customer Pipeline</h2>
+            <span class="sub" id="count">0 records</span>
+          </div>
+          <div class="toolbar">
+            <input id="search" placeholder="Search prospect / company / officer" /><select id="filterCompany">
+              <option value="">All companies</option></select
+            ><select id="filterStatus">
+              <option value="">All statuses</option>
+            </select>
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Prospect ID</th>
+                  <th>Nama Pekerja</th>
+                  <th>Company</th>
+                  <th>Stage</th>
+                  <th>Educated</th>
+                  <th>Account</th>
+                  <th>First Tx</th>
+                  <th>Repeat Tx</th>
+                  <th>Follow-up</th>
+                  <th>Officer</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="dataTable"></tbody>
+            </table>
+          </div>
+          <p class="note">Gunakan kode prospek anonim, bukan data pribadi nasabah.</p>
+        </div>
+      </section>
+      <section id="companies" class="page">
+        <div class="card">
+          <div class="titlebar">
+            <h2>Company Acquisition Ranking</h2>
+            <span class="sub">Urut berdasarkan jumlah prospek</span>
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Company</th>
+                  <th>Prospects</th>
+                  <th>Educated</th>
+                  <th>Gold Account</th>
+                  <th>First Tx</th>
+                  <th>Conversion</th>
+                  <th>Education Gap</th>
+                </tr>
+              </thead>
+              <tbody id="companyTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section id="followups" class="page">
+        <div class="card">
+          <div class="titlebar">
+            <h2>Follow-up Center</h2>
+            <span class="badge bred">Due / Overdue</span>
+          </div>
+          <p class="sub">Daftar prospek yang memiliki tanggal follow-up hari ini atau sebelumnya dan belum mencapai transaksi pertama.</p>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Prospect ID</th>
+                  <th>Company</th>
+                  <th>Stage</th>
+                  <th>Due date</th>
+                  <th>Officer</th>
+                  <th>Notes</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="followTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section id="targets" class="page">
+        <div class="card">
+          <div class="titlebar">
+            <h2>Target & Conversion Simulator</h2>
+            <span class="badge bblue">Scenario planning</span>
+          </div>
+          <div class="targetbox">
+            <div class="field"><label>Total payroll prospects</label><input type="number" id="tProspects" value="2000" min="0" /></div>
+            <div class="field"><label>Target conversion (%)</label><input type="number" id="tRate" value="10" min="0" max="100" /></div>
+            <div class="field"><label>Target first transaction (%)</label><input type="number" id="tActive" value="70" min="0" max="100" /></div>
+            <button class="gold" id="calc">Calculate</button>
+          </div>
+          <hr style="border: 0; border-top: 1px solid var(--line); margin: 20px 0" />
+          <div id="targetResult" class="targetresult">Target account: 200</div>
+          <p class="sub" id="targetSub">Perkiraan target transaksi pertama: 140</p>
+          <p class="note">Simulasi matematis, bukan target resmi cabang.</p>
+        </div>
+      </section>
+    </main>
+    <footer>Payroll to Gold Growth System</footer>
+    <div class="modalbg" id="modal">
+      <div class="modal">
+        <div class="modalhead">
+          <h2 id="mTitle">Add Prospect</h2>
+          <button class="ghost sm" id="close">✕</button>
+        </div>
+        <form id="form">
+          <input type="hidden" id="rid" />
+          <div class="formgrid">
+            <div class="field"><label>Prospect ID *</label><input id="prospectId" readonly aria-readonly="true" placeholder="Auto-generated" /></div>
+            <div class="field"><label>Nama Pekerja *</label><input id="workerName" required placeholder="Nama pekerja / alias dummy" /></div>
+            <div class="field"><label>Payroll Company *</label><input id="company" required placeholder="Company name" /></div>
+            <div class="field">
+              <label>Pipeline Stage</label
+              ><select id="status"></select>
+            </div>
+            <div class="field">
+              <label>Educated</label
+              ><select id="education">
+                <option>Belum</option>
+                <option>Sudah</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Gold Account</label
+              ><select id="account">
+                <option>Belum</option>
+                <option>Sudah</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>First Transaction</label
+              ><select id="transaction">
+                <option>Belum</option>
+                <option>Sudah</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Repeat Transaction</label
+              ><select id="repeat">
+                <option>Belum</option>
+                <option>Sudah</option>
+              </select>
+            </div>
+            <div class="field"><label>Follow-up Date</label><input id="followup" type="date" /></div>
+            <div class="field"><label>Officer</label><input id="officer" placeholder="Officer / team code" /></div>
+            <div class="field full"><label>Notes (non-sensitive)</label><textarea id="notes" rows="3"></textarea></div>
+          </div>
+          <p class="note">Prototype ini tidak terhubung ke sistem Bank Mandiri. Jangan input nama lengkap, nomor rekening, NIK, nomor telepon, atau data aktual nasabah.</p>
+          <div class="modalfoot"><button type="button" class="ghost" id="cancel">Cancel</button><button class="gold">Save Record</button></div>
+        </form>
+      </div>
+    </div>
+    <script>
+      const stages = ["Prospek", "Sudah Edukasi", "Interested", "Gold Account Opened", "First Transaction", "Active Customer", "Follow-up"];
+      let data = [];
+      const $ = (id) => document.getElementById(id);
+      const today = () => new Date().toISOString().slice(0, 10);
+      const pct = (a, b) => (b ? Math.round((a / b) * 1000) / 10 : 0);
+      function persist() { render(); }
+      async function apiRequest(method, body) {
+        const res = await fetch('/api/prospects', {
+          method, headers: {'Content-Type':'application/json'},
+          body: body ? JSON.stringify(body) : undefined
+        });
+        if (res.status === 401) { location.href='/login.html'; throw new Error('Silakan login kembali'); }
+        const json = await res.json();
+        if (!res.ok || !json.ok) throw new Error(json.error || 'Permintaan gagal');
+        return json;
+      }
+      async function loadData() {
+        const json = await apiRequest('GET');
+        data = json.records || [];
+        render();
+      }
+      function esc(v) {
+        return String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+      }
+      function badge(s) {
+        let c = ["Active Customer", "First Transaction"].includes(s) ? "bgreen" : ["Gold Account Opened", "Interested"].includes(s) ? "bgold" : s === "Follow-up" ? "bred" : "bblue";
+        return `<span class="badge ${c}">${esc(s)}</span>`;
+      }
+      function due() {
+        return data.filter((r) => r.followup && r.followup <= today() && r.transaction !== "Sudah");
+      }
+      function showPage(p) {
+        document.querySelectorAll(".page").forEach((x) => x.classList.toggle("active", x.id === p));
+        document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("active", x.dataset.page === p));
+      }
+      window.showPage = showPage;
+      document.querySelectorAll(".tab").forEach((b) => (b.onclick = () => showPage(b.dataset.page)));
+      function edit(id) {
+        openModal(data.find((r) => r.id === id));
+      }
+      window.edit = edit;
+      function del(id) {
+        let r = data.find((x) => x.id === id);
+        if (confirm("Hapus " + r.prospectId + "?")) {
+          apiRequest('DELETE', {id: Number(id)}).then(() => {
+            data = data.filter((x) => String(x.id) !== String(id));
+            persist();
+          }).catch(err => alert(err.message));
+        }
+      }
+      window.del = del;
+      function editBtn(id) {
+        return `<div class="act"><button class="ghost sm" onclick="edit('${id}')">Edit</button><button class="danger sm" onclick="del('${id}')">Delete</button></div>`;
+      }
+      function render() {
+        let n = data.length,
+          e = data.filter((x) => x.education === "Sudah").length,
+          a = data.filter((x) => x.account === "Sudah").length,
+          t = data.filter((x) => x.transaction === "Sudah").length,
+          r = data.filter((x) => x.repeat === "Sudah").length,
+          d = due().length;
+        ["k0", "k1", "k2", "k3", "k4", "k5"].forEach((id, i) => ($(id).textContent = [n, e, a, t, r, d][i]));
+        $("s1").textContent = pct(e, n) + "% of prospects";
+        $("s2").textContent = pct(a, n) + "% of prospects";
+        $("s3").textContent = pct(t, a) + "% of account";
+        $("s4").textContent = pct(r, t) + "% of first transaction";
+        let steps = [
+          ["Prospects", n],
+          ["Educated", e],
+          ["Gold Account", a],
+          ["First Transaction", t],
+          ["Repeat Transaction", r],
+        ];
+        $("funnel").innerHTML = steps
+          .map(([s, v]) => `<div><div class="barlabel"><span>${s}</span><b>${v} <span class="sub">(${pct(v, n)}%)</span></b></div><div class="track"><div class="fill" style="width:${n ? (v / n) * 100 : 0}%"></div></div></div>`)
+          .join("");
+        let uneducated = n - e,
+          accountGap = e - a,
+          txGap = a - t,
+          repeatGap = t - r;
+        $("insights").innerHTML =
+          `<div class="bars"><div><b>${uneducated}</b> <span class="sub">prospek belum edukasi</span></div><div><b>${accountGap}</b> <span class="sub">sudah edukasi, belum account</span></div><div><b>${txGap}</b> <span class="sub">account belum transaksi pertama</span></div><div><b>${repeatGap}</b> <span class="sub">belum transaksi berulang</span></div><p class="note">Prioritaskan follow-up sesuai kebutuhan dan persetujuan nasabah.</p></div>`;
+        function dueRows(arr, extended = false) {
+          return arr.length
+            ? arr
+                .map(
+                  (x) =>
+                    `<tr><td><b>${esc(x.prospectId)}</b></td><td>${esc(x.company)}</td><td>${badge(x.status)}</td><td>${esc(x.followup || "—")}</td><td>${esc(x.officer || "—")}</td>${extended ? `<td>${esc(x.notes || "—")}</td>` : ""}<td>${editBtn(x.id)}</td></tr>`,
+                )
+                .join("")
+            : `<tr><td class="empty" colspan="${extended ? 7 : 6}">Tidak ada follow-up yang jatuh tempo.</td></tr>`;
+        }
+        $("dueTable").innerHTML = dueRows(due().slice(0, 6));
+        $("followTable").innerHTML = dueRows(due(), true);
+        let q = $("search").value.toLowerCase(),
+          fc = $("filterCompany").value,
+          fs = $("filterStatus").value;
+        let list = data.filter((x) => (!q || [x.prospectId, x.workerName, x.company, x.officer].join(" ").toLowerCase().includes(q)) && (!fc || x.company === fc) && (!fs || x.status === fs));
+        $("count").textContent = list.length + " / " + n + " records";
+        $("dataTable").innerHTML = list.length
+          ? list
+              .map(
+                (x) =>
+                  `<tr><td><b>${esc(x.prospectId)}</b></td><td>${esc(x.workerName || "—")}</td><td>${esc(x.company)}</td><td>${badge(x.status)}</td><td>${esc(x.education)}</td><td>${esc(x.account)}</td><td>${esc(x.transaction)}</td><td>${esc(x.repeat)}</td><td>${esc(x.followup || "—")}</td><td>${esc(x.officer || "—")}</td><td>${editBtn(x.id)}</td></tr>`,
+              )
+              .join("")
+          : '<tr><td colspan="11" class="empty">No records</td></tr>';
+        let companies = {};
+        data.forEach((x) => {
+          let c = companies[x.company] || (companies[x.company] = { n: 0, e: 0, a: 0, t: 0 });
+          c.n++;
+          if (x.education === "Sudah") c.e++;
+          if (x.account === "Sudah") c.a++;
+          if (x.transaction === "Sudah") c.t++;
+        });
+        let sorted = Object.entries(companies).sort((x, y) => y[1].n - x[1].n);
+        $("companyTable").innerHTML = sorted.length
+          ? sorted
+              .map(([c, v], i) => `<tr><td>${i + 1}</td><td><b>${esc(c)}</b></td><td>${v.n}</td><td>${v.e}</td><td>${v.a}</td><td>${v.t}</td><td><span class="badge bgreen">${pct(v.a, v.n)}%</span></td><td>${v.e - v.a}</td></tr>`)
+              .join("")
+          : '<tr><td colspan="8" class="empty">Belum ada company</td></tr>';
+        let companiesList = [...new Set(data.map((x) => x.company))].sort(),
+          old = $("filterCompany").value;
+        $("filterCompany").innerHTML = '<option value="">All companies</option>' + companiesList.map((c) => `<option>${esc(c)}</option>`).join("");
+        $("filterCompany").value = companiesList.includes(old) ? old : "";
+        let oldS = $("filterStatus").value;
+        $("filterStatus").innerHTML = '<option value="">All statuses</option>' + stages.map((s) => `<option>${esc(s)}</option>`).join("");
+        $("filterStatus").value = stages.includes(oldS) ? oldS : "";
+      }
+      function generateProspectId() {
+        return String(Math.max(0, ...data.map(x => Number(x.prospectId) || 0)) + 1);
+      }
+      function openModal(r = null) {
+        $("modal").classList.add("show");
+        $("mTitle").textContent = r ? "Edit Prospect" : "Add Prospect";
+        $("rid").value = r?.id || "";
+        $("prospectId").value = r?.prospectId || generateProspectId();
+        ["workerName", "company", "status", "education", "account", "transaction", "repeat", "followup", "officer", "notes"].forEach(
+          (k) => ($(k).value = r?.[k] || (k === "status" ? "Prospek" : ["education", "account", "transaction", "repeat"].includes(k) ? "Belum" : "")),
+        );
+      }
+      function close() {
+        $("modal").classList.remove("show");
+      }
+      $("status").innerHTML = stages.map((s) => `<option>${s}</option>`).join("");
+      $("add").onclick = () => openModal();
+      $("logout").onclick = () => fetch('/api/logout',{method:'POST'}).finally(()=>location.href='/login.html');
+      $("close").onclick = close;
+      $("cancel").onclick = close;
+      $("modal").onclick = (e) => {
+        if (e.target === $("modal")) close();
+      };
+      $("form").onsubmit = (e) => {
+        e.preventDefault();
+        let id = $("rid").value, o = {};
+        ["workerName", "company", "status", "education", "account", "transaction", "repeat", "followup", "officer", "notes"].forEach((k) => (o[k] = $(k).value.trim()));
+        const record = {...o, prospectId: id ? data.find(x => String(x.id) === String(id))?.prospectId : generateProspectId()};
+        apiRequest('POST', {id: id ? Number(id) : null, record}).then(({record:saved}) => {
+          if (id) data = data.map(x => String(x.id) === String(id) ? saved : x);
+          else data.unshift(saved);
+          persist(); close();
+        }).catch(err => alert(err.message));
+      };
+      ["search", "filterCompany", "filterStatus"].forEach((id) => $(id).addEventListener("input", render));
+      $("csv").onclick = () => {
+        let cols = ["prospectId", "workerName", "company", "status", "education", "account", "transaction", "repeat", "followup", "officer", "notes"],
+          csv = [cols.join(","), ...data.map((x) => cols.map((k) => '"' + String(x[k] || "").replace(/"/g, '""') + '"').join(","))].join("\r\n"),
+          blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }),
+          url = URL.createObjectURL(blob),
+          a = document.createElement("a");
+        a.href = url;
+        a.download = "payroll-to-gold.csv";
+        a.click();
+        URL.revokeObjectURL(url);
+      };
+      function calc() {
+        let p = Math.max(0, +$("tProspects").value || 0),
+          c = Math.max(0, Math.min(100, +$("tRate").value || 0)),
+          a = Math.max(0, Math.min(100, +$("tActive").value || 0)),
+          account = Math.ceil((p * c) / 100),
+          tx = Math.ceil((account * a) / 100);
+        $("targetResult").textContent = "Target account: " + account;
+        $("targetSub").textContent = "Perkiraan target transaksi pertama: " + tx;
+      }
+      $("calc").onclick = calc;
+      calc();
+      loadData().catch(err => alert(err.message));
+    </script>
+  </body>
+</html>
